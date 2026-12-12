@@ -1,1 +1,772 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dorlion Veteriner Kliniği | Bütüncül Bakım & Dijital Pati Portalı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            dorlion: {
+              burgundy: '#4A1525',
+              burgundyLight: '#6B2137',
+              gold: '#C59B5F',
+              goldLight: '#F4ECE1',
+              cream: '#FAF7F2',
+              forest: '#1E3A2F',
+              forestLight: '#E8F0EC',
+              charcoal: '#1C1917'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FAF7F2; color: #1C1917; scroll-behavior: smooth; }
+    .glass-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border: 1px solid rgba(197, 155, 95, 0.25); }
+    .tab-active { background-color: #4A1525; color: #FAF7F2; border-color: #4A1525; }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
 
+  <!-- Üst Duyuru Bandı -->
+  <div class="bg-dorlion-burgundy text-dorlion-cream text-xs sm:text-sm py-2.5 px-4 border-b border-dorlion-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-dorlion-gold text-dorlion-charcoal font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Klinik Duyurusu</span>
+        <span id="topAnnouncementText" class="font-medium">🐾 Yavru kedi ve köpeklerde ilk mikroçip & karma aşı paketlerimizde ücretsiz genel check-up devam ediyor!</span>
+      </div>
+      <button onclick="openAnnouncementModal()" class="text-dorlion-gold hover:underline text-xs font-semibold shrink-0">
+        + Duyuru Güncelle
+      </button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-dorlion-cream/95 backdrop-blur-md border-b border-dorlion-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-dorlion-burgundy flex items-center justify-center text-dorlion-gold font-serif text-2xl font-bold shadow-md">
+          D
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-dorlion-burgundy tracking-tight leading-none">DORLION</h1>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-stone-500 font-semibold mt-1">Veteriner Kliniği</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-700">
+        <a href="#hasta-kayit" class="hover:text-dorlion-burgundy transition">Hasta Kaydı & Profil</a>
+        <a href="#parazit-takip" class="hover:text-dorlion-burgundy transition">Parazit Hatırlatıcı</a>
+        <a href="#kronik-diyet" class="hover:text-dorlion-burgundy transition">Kronik & Diyet Takip</a>
+        <a href="#surpriz-kutu" class="hover:text-dorlion-burgundy transition">Sürpriz Kutu Üyeliği</a>
+        <a href="#bilgi-kartlari" class="hover:text-dorlion-burgundy transition">Dikkat Kartları</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-dorlion-forestLight text-dorlion-forest text-xs font-bold px-3 py-1.5 rounded-full border border-dorlion-forest/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span> Klinik Müsait
+        </span>
+        <a href="#hasta-kayit" class="bg-dorlion-burgundy hover:bg-dorlion-burgundyLight text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+          + Yeni Pati Kaydı
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Ayın En Cesur Patisi -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+      
+      <!-- Sol Karşılama Kartı -->
+      <div class="lg:col-span-7 rounded-3xl bg-dorlion-burgundy text-dorlion-cream p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between shadow-xl">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-dorlion-gold/10 blur-2xl"></div>
+        <div class="relative z-10">
+          <span class="inline-block text-dorlion-gold text-xs font-bold uppercase tracking-[0.2em] mb-3">Stresiz & Şefkatli Hekimlik</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
+            Dostunuzun sağlığı, <span class="text-dorlion-gold italic">emin ellerde</span> ve tek panelde.
+          </h2>
+          <p class="text-stone-200 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
+            Dorlion Veteriner Kliniği dijital portalı ile dostunuzun sağlık karnesini takip edin, parazit ve aşı günlerini kaçırmayın, kronik/diyet programını yönetin ve aylık sürpriz sağlık kutusuna abone olun.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap gap-3">
+          <a href="#hasta-kayit" class="bg-dorlion-gold hover:bg-amber-500 text-dorlion-charcoal font-bold text-sm px-6 py-3.5 rounded-xl transition shadow-md">
+            Dostumu Kaydet / Profile Bak
+          </a>
+          <a href="#bilgi-kartlari" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-5 py-3.5 rounded-xl transition">
+            ⚠️ Acil Besin Kontrolü
+          </a>
+        </div>
+      </div>
+
+      <!-- Sağ: Ayın En Cesur Patisi -->
+      <div class="lg:col-span-5 rounded-3xl glass-card p-7 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
+              🏆 AYIN EN CESUR PATİSİ
+            </span>
+            <button onclick="editBravePet()" class="text-xs font-semibold text-dorlion-burgundy hover:underline">
+              Düzenle
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4 my-4">
+            <div class="w-20 h-20 rounded-2xl bg-dorlion-goldLight border-2 border-dorlion-gold flex items-center justify-center text-4xl shrink-0 shadow-inner" id="braveEmoji">
+              🐈
+            </div>
+            <div>
+              <h3 id="braveName" class="font-serif text-2xl font-bold text-dorlion-burgundy">Tarçın (2 Yaş)</h3>
+              <p id="braveBreed" class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Tekir • Sahibi: Zeynep K.</p>
+              <span id="braveBadge" class="inline-block mt-1.5 text-xs bg-dorlion-forestLight text-dorlion-forest font-bold px-2.5 py-0.5 rounded-md">
+                Hiç miyavlamadan kan tahlili verdi!
+              </span>
+            </div>
+          </div>
+
+          <p id="braveStory" class="text-sm text-stone-600 leading-relaxed bg-dorlion-cream p-4 rounded-2xl border border-dorlion-gold/20">
+            "Taşıma çantasından kendi isteğiyle çıktı, muayene masasında mırlayarak hekimimize patisini uzattı. Ödül macununu sonuna kadar hak etti!"
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-stone-200/80 flex items-center justify-between text-xs text-stone-500">
+          <span>🎁 Ödülü: 1 Aylık Özel Ödül Paketi</span>
+          <span class="font-bold text-dorlion-burgundy">Aralık 2026</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: HASTA KAYDI & DOSTUMUN PROFİLİ -->
+  <section id="hasta-kayit" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-dorlion-gold">Klinik Kayıt Sistemi</span>
+      <h2 class="font-serif text-3xl font-bold text-dorlion-burgundy mt-1">Hasta Kaydı & Dostumun Profili</h2>
+      <p class="text-sm text-stone-600 mt-1">Yeni hasta kaydı oluşturun veya kayıtlı dostunuzun dijital karnesini ve karakter notlarını inceleyin.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Yeni Hasta Kayıt Formu -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+        <h3 class="font-bold text-lg text-dorlion-burgundy mb-4 flex items-center gap-2">
+          <span>📋</span> Yeni Hasta Kaydı Oluştur
+        </h3>
+        <form id="patientForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Dostunun Adı *</label>
+              <input type="text" id="petName" required placeholder="Örn: Lokum" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Tür *</label>
+              <select id="petSpecies" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dorlion-burgundy">
+                <option value="Kedi">Kedi 🐱</option>
+                <option value="Köpek">Köpek 🐶</option>
+                <option value="Kuş / Egzotik">Kuş / Egzotik 🦜</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Irk / Yaş</label>
+              <input type="text" id="petBreedAge" placeholder="Örn: British • 3 Yaş" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Güncel Kilo (kg)</label>
+              <input type="number" step="0.1" id="petWeight" placeholder="Örn: 4.6" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Sahip Adı Soyadı *</label>
+              <input type="text" id="ownerName" required placeholder="Örn: Ahmet Yılmaz" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Telefon (WhatsApp) *</label>
+              <input type="tel" id="ownerPhone" required placeholder="05XX XXX XX XX" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Karakter & Hassasiyet</label>
+              <select id="petTemperament" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-dorlion-burgundy">
+                <option value="Sakin & Uyumlu">Sakin & Uyumlu 💚</option>
+                <option value="Korkak / Çantadan Çıkmaz">Korkak / Çantadan Çıkmaz 🙈</option>
+                <option value="Stresli / Korumacı">Stresli / Korumacı ⚡</option>
+                <option value="Ödül Maması Aşığı">Ödül Maması Aşığı 🍖</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Son Parazit Tarihi *</label>
+              <input type="date" id="lastParasiteDate" required class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Klinik & Alerji Notu</label>
+            <input type="text" id="petNotes" placeholder="Örn: Tavuk alerjisi var, mikroçip takılı." class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-dorlion-burgundy" />
+          </div>
+
+          <button type="submit" class="w-full bg-dorlion-burgundy hover:bg-dorlion-burgundyLight text-white font-bold py-3 rounded-xl transition shadow-md">
+            Hastayı Sisteme Kaydet
+          </button>
+        </form>
+      </div>
+
+      <!-- Dostunun Profili Kartları -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg text-dorlion-burgundy">Kayıtlı Dostlarımızın Profilleri (<span id="petCount">0</span>)</h3>
+          <span class="text-xs text-stone-500">Veriler tarayıcınızda güvenle saklanır</span>
+        </div>
+        <div id="petProfilesList" class="grid sm:grid-cols-2 gap-4">
+          <!-- JS ile dolacak -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: ÜYELERE GİDECEK PARAZİT HATIRLATMA SİSTEMİ -->
+  <section id="parazit-takip" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="rounded-3xl bg-dorlion-forest text-white p-6 sm:p-10 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-dorlion-gold">Otomatik Koruyucu Hekimlik</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Üyelere Gidecek İç-Dış Parazit Hatırlatmaları</h2>
+          <p class="text-sm text-emerald-100/80 mt-1">60 günlük periyoda göre yaklaşan ve geciken hastaları görün, tek tıkla WhatsApp hatırlatma mesajı gönderin.</p>
+        </div>
+        <div class="bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15 text-xs">
+          Standart Periyot: <strong>60 Gün (2 Ay)</strong>
+        </div>
+      </div>
+
+      <div id="parasiteList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS ile dolacak -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3: YAŞLILIK / KRONİK HASTA TAKİP & DİYET PROGRAMI -->
+  <section id="kronik-diyet" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-dorlion-gold">Özel Bakım Modülleri</span>
+      <h2 class="font-serif text-3xl font-bold text-dorlion-burgundy mt-1">Yaşlılık & Kronik Hasta Takip + Diyet Programı</h2>
+      <p class="text-sm text-stone-600 mt-1">Hassas dostlarımızın evdeki günlük gözlemlerini ve kilo/diyet planlarını düzenli takip edin.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      
+      <!-- Sol: Yaşlılık ve Kronik Hasta Takip Alanı -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-xl text-dorlion-burgundy flex items-center gap-2">
+            <span>🩺</span> Yaşlılık & Kronik Hasta Takip Alanı
+          </h3>
+          <span class="text-xs bg-dorlion-goldLight text-dorlion-burgundy font-bold px-3 py-1 rounded-full">Ev Gözlem Günlüğü</span>
+        </div>
+
+        <form id="chronicForm" class="grid sm:grid-cols-2 gap-3 mb-6 bg-dorlion-cream p-4 rounded-2xl border border-dorlion-gold/20">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Hasta Adı & Tanı</label>
+            <input type="text" id="chronicPet" required placeholder="Örn: Paşa (12 Yaş • Böbrek)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Su Tüketimi & İştah</label>
+            <select id="chronicAppetite" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white">
+              <option value="Normal / İyi">Normal / İyi ✅</option>
+              <option value="Su Tüketimi Artmış">Su Tüketimi Artmış 💧</option>
+              <option value="İştahsız / Seçici">İştahsız / Seçici ⚠️</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">İlaç / Takviye Durumu</label>
+            <input type="text" id="chronicMed" placeholder="Örn: Sabah ilacı verildi" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Dinlenme Nefes / Not</label>
+            <input type="text" id="chronicNote" placeholder="Örn: 22 nefes/dk, keyfi yerinde" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <button type="submit" class="sm:col-span-2 bg-dorlion-burgundy text-white text-sm font-bold py-2.5 rounded-xl hover:bg-dorlion-burgundyLight transition">
+            + Günlük Gözlem Kaydı Ekle
+          </button>
+        </form>
+
+        <div id="chronicLogs" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+          <!-- JS ile dolacak -->
+        </div>
+      </div>
+
+      <!-- Sağ: Diyet Takip Programı Alanı -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-xl text-dorlion-burgundy flex items-center gap-2">
+            <span>🥗</span> Diyet & Kilo Takip Programı
+          </h3>
+          <span class="text-xs bg-dorlion-forestLight text-dorlion-forest font-bold px-3 py-1 rounded-full">Hekim Kontrollü</span>
+        </div>
+
+        <form id="dietForm" class="grid sm:grid-cols-2 gap-3 mb-6 bg-dorlion-cream p-4 rounded-2xl border border-dorlion-gold/20">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Dostunun Adı</label>
+            <input type="text" id="dietPet" required placeholder="Örn: Duman" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Reçete Mama / Program</label>
+            <input type="text" id="dietFood" required placeholder="Örn: Obesity / Sterilised Light" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Mevcut Kilo -> Hedef Kilo</label>
+            <input type="text" id="dietWeights" required placeholder="Örn: 6.4 kg -> 5.2 kg" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Günlük Gramaj & Öğün</label>
+            <input type="text" id="dietGram" required placeholder="Örn: 55 gr (Sabah 30g - Akşam 25g)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white" />
+          </div>
+          <button type="submit" class="sm:col-span-2 bg-dorlion-forest text-white text-sm font-bold py-2.5 rounded-xl hover:opacity-95 transition">
+            + Diyet Programı Tanımla
+          </button>
+        </form>
+
+        <div id="dietLogs" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+          <!-- JS ile dolacak -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: SÜRPRİZ KUTU MAMA ÜYELİĞİ -->
+  <section id="surpriz-kutu" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="rounded-3xl bg-gradient-to-br from-dorlion-goldLight via-white to-dorlion-cream border border-dorlion-gold/40 p-6 sm:p-10 shadow-md">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-dorlion-burgundy">Dorlion Kulüp Ayrıcalığı</span>
+        <h2 class="font-serif text-3xl font-bold text-dorlion-burgundy mt-1">Dorlion Sürpriz Kutu & Mama Üyeliği</h2>
+        <p class="text-sm text-stone-600 mt-2">Dostunuzun yaşına, kısırlaştırma durumuna ve alerjilerine göre hekimimiz tarafından hazırlanan aylık düzenli mama ve sürpriz sağlık/oyuncak kutusu.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Paket 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-stone-500 uppercase">Başlangıç Paketi</span>
+            <h3 class="font-serif text-xl font-bold text-dorlion-burgundy mt-1">Mini Pati Kutusu</h3>
+            <p class="text-xs text-stone-500 mt-1">Aylık düzenli mama + diş sağlığı ödülü</p>
+            <ul class="mt-4 space-y-2 text-sm text-stone-700">
+              <li>✓ Dostunuza özel seçilmiş kuru mama</li>
+              <li>✓ 1 adet doğal diş temizleme çubuğu</li>
+              <li>✓ Aylık parazit & kilo hatırlatma desteği</li>
+            </ul>
+          </div>
+          <button onclick="selectBoxPlan('Mini Pati Kutusu')" class="mt-6 w-full py-2.5 rounded-xl border-2 border-dorlion-burgundy text-dorlion-burgundy font-bold text-sm hover:bg-dorlion-burgundy hover:text-white transition">
+            Bu Paketi Seç
+          </button>
+        </div>
+
+        <!-- Paket 2 (Önerilen) -->
+        <div class="bg-dorlion-burgundy text-white rounded-2xl p-6 border-2 border-dorlion-gold flex flex-col justify-between shadow-xl relative">
+          <span class="absolute -top-3 right-5 bg-dorlion-gold text-dorlion-charcoal text-[11px] font-extrabold px-3 py-0.5 rounded-full">EN ÇOK TERCİH EDİLEN</span>
+          <div>
+            <span class="text-xs font-bold text-dorlion-gold uppercase">Tam Koruma & Mutluluk</span>
+            <h3 class="font-serif text-xl font-bold mt-1">Dorlion Gold Sürpriz Kutu</h3>
+            <p class="text-xs text-stone-300 mt-1">Mama + Vitamin + Mevsimsel Sürpriz Oyuncak</p>
+            <ul class="mt-4 space-y-2 text-sm text-stone-100">
+              <li>✓ Hekim onaylı aylık ana mama</li>
+              <li>✓ Tüy & bağışıklık destekleyici malt/vitamin</li>
+              <li>✓ Zeka geliştirici sürpriz oyuncak</li>
+              <li>✓ Ücretsiz tırnak kesimi & kulak kontrolü</li>
+            </ul>
+          </div>
+          <button onclick="selectBoxPlan('Dorlion Gold Sürpriz Kutu')" class="mt-6 w-full py-3 rounded-xl bg-dorlion-gold text-dorlion-charcoal font-extrabold text-sm hover:bg-amber-400 transition">
+            Gold Üyelik Başlat
+          </button>
+        </div>
+
+        <!-- Paket 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-dorlion-forest uppercase">7+ Yaş & Hassas Dostlar</span>
+            <h3 class="font-serif text-xl font-bold text-dorlion-burgundy mt-1">Senior & Diyet Kutusu</h3>
+            <p class="text-xs text-stone-500 mt-1">Reçeteli diyet maması + eklem/organ desteği</p>
+            <ul class="mt-4 space-y-2 text-sm text-stone-700">
+              <li>✓ Kliniğimizin belirlediği gramajda diyet mama</li>
+              <li>✓ Eklem / böbrek / kalp destek takviyesi</li>
+              <li>✓ Stres azaltıcı feromon veya sakinleştirici ödül</li>
+            </ul>
+          </div>
+          <button onclick="selectBoxPlan('Senior & Diyet Kutusu')" class="mt-6 w-full py-2.5 rounded-xl border-2 border-dorlion-forest text-dorlion-forest font-bold text-sm hover:bg-dorlion-forest hover:text-white transition">
+            Bu Paketi Seç
+          </button>
+        </div>
+      </div>
+
+      <!-- Hızlı Abonelik Onay Çubuğu -->
+      <div id="boxOrderArea" class="hidden mt-6 bg-white p-5 rounded-2xl border border-dorlion-gold flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-bold text-dorlion-burgundy">Seçilen Paket: <span id="selectedPlanName" class="underline"></span></p>
+          <p class="text-xs text-stone-500">Dostunuzun adını ve telefonunuzu girin, hekimimiz içeriği onaylayıp size dönüş yapsın.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <input type="text" id="boxSubscriberInfo" placeholder="Dostun Adı & Telefon" class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm flex-1 sm:w-60" />
+          <button onclick="submitBoxSubscription()" class="bg-dorlion-burgundy text-white text-sm font-bold px-5 py-2 rounded-xl hover:bg-dorlion-burgundyLight">
+            Talebi Gönder
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 5: BİLGİ KARTLARI ("ŞUNU YEMESİN / BUNA DİKKAT EDİN") -->
+  <section id="bilgi-kartlari" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-red-700">Hayat Kurtaran Mini Rehber</span>
+        <h2 class="font-serif text-3xl font-bold text-dorlion-burgundy mt-1">"Şunu Yemesin! Buna Dikkat Edin!" Bilgi Kartları</h2>
+        <p class="text-sm text-stone-600 mt-1">Evdeki gizli tehlikeleri ve acil durumlarda ilk 5 dakikada yapmanız gerekenleri hızlıca arayın.</p>
+      </div>
+      <div class="w-full md:w-80">
+        <input type="text" id="dangerSearch" onkeyup="filterDangerCards()" placeholder="🔍 Ara: Çikolata, zambak, parol, üzüm..." class="w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:outline-none focus:border-dorlion-burgundy" />
+      </div>
+    </div>
+
+    <div id="dangerCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS ile dolacak -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 border-t border-dorlion-gold/25 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+    <div>
+      <strong class="text-dorlion-burgundy text-sm font-serif">Dorlion Veteriner Kliniği</strong> — Şefkatli, Şeffaf ve Bilimsel Veteriner Hekimlik.
+    </div>
+    <div>
+      Sağlıkla ve keyifle bir arada olmanız dileğiyle 🐾
+    </div>
+  </footer>
+
+  <!-- Mobil Alt Sabit Erişim Barı -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-3 py-2.5 flex items-center justify-around gap-2 md:hidden shadow-lg">
+    <a href="tel:+905000000000" class="flex-1 bg-red-700 text-white text-xs font-bold py-2.5 rounded-xl text-center">
+      🚨 Acil Ara
+    </a>
+    <a href="https://wa.me/905000000000" target="_blank" class="flex-1 bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl text-center">
+      💬 WhatsApp
+    </a>
+    <a href="#hasta-kayit" class="flex-1 bg-dorlion-burgundy text-white text-xs font-bold py-2.5 rounded-xl text-center">
+      📋 Kayıt / Profil
+    </a>
+  </div>
+
+  <script>
+    // --- VARSAYILAN ÖRNEK VERİLER ---
+    const defaultPatients = [
+      {
+        id: 1,
+        name: "Lokum",
+        species: "Kedi",
+        breedAge: "Scottish Fold • 2 Yaş",
+        weight: "4.4",
+        owner: "Elif Demir",
+        phone: "905551112233",
+        temperament: "Korkak / Çantadan Çıkmaz",
+        lastParasite: new Date(Date.now() - 54 * 86400000).toISOString().split('T')[0],
+        notes: "Çantasının üstü havluyla örtülünce çok sakinleşiyor."
+      },
+      {
+        id: 2,
+        name: "Atlas",
+        species: "Köpek",
+        breedAge: "Golden Retriever • 4 Yaş",
+        weight: "29.5",
+        owner: "Mert Kaya",
+        phone: "905554445566",
+        temperament: "Ödül Maması Aşığı",
+        lastParasite: new Date(Date.now() - 63 * 86400000).toISOString().split('T')[0],
+        notes: "Tavuk hassasiyeti var, somonlu ödül verilmeli."
+      }
+    ];
+
+    const defaultChronic = [
+      { pet: "Paşa (12 Yaş • Böbrek)", appetite: "Normal / İyi ✅", med: "Sabah renal takviye verildi", note: "Su içmesi düzenli, keyfi yerinde", date: "Bugün 09:30" },
+      { pet: "Minnak (10 Yaş • Kalp)", appetite: "Su Tüketimi Artmış 💧", med: "Akşam ilacı 20:00'de", note: "Dinlenme solunumu 24/dk", date: "Dün 21:15" }
+    ];
+
+    const defaultDiets = [
+      { pet: "Duman (Kedi)", food: "Veterinary Satiety Weight", weights: "6.4 kg -> 5.2 kg", gram: "52 gr / gün (2 öğün)" },
+      { pet: "Badem (Köpek)", food: "Hypoallergenic Small Dog", weights: "8.1 kg -> 7.5 kg", gram: "115 gr / gün (Sabah-Akşam)" }
+    ];
+
+    const dangerItems = [
+      { title: "Zambak (Lilyum) Çiçeği", level: "ÖLÜMCÜL TEHLİKE", tag: "Kedi", desc: "Yaprağı, poleni hatta vazodaki suyu bile kedilerde saatler içinde akut böbrek yetmezliğine yol açar. Eve kesinlikle sokmayın." },
+      { title: "Çikolata & Kafein", level: "YÜKSEK RİSK", tag: "Kedi & Köpek", desc: "İçerdiği teobromin kalp ritim bozukluğu, titreme ve nöbetlere neden olur. Bitter çikolata çok daha tehlikelidir." },
+      { title: "İnsan Ağrı Kesicileri (Parol vb.)", level: "ZEHİRLİ", tag: "Kedi & Köpek", desc: "Parasetamol ve ibuprofen içeren ilaçlar kedilerde alyuvarları parçalar, köpeklerde mide kanaması yapar. Asla vermeyin." },
+      { title: "Üzüm & Kuru Üzüm", level: "BÖBREK RİSKİ", tag: "Köpek & Kedi", desc: "Tek bir avuç kuru üzüm bile köpeklerde geri dönüşü olmayan böbrek hasarına sebep olabilir." },
+      { title: "Soğan, Sarımsak & Pırasa", level: "YASAK BESİN", tag: "Kedi & Köpek", desc: "Çiğ, pişmiş veya toz halinde olması fark etmez; kan hücrelerine zarar vererek şiddetli kansızlık (anemi) yapar." },
+      { title: "Çiğ Hamur & Ksilitol (Sakız)", level: "ACİL DURUM", tag: "Köpek", desc: "Şekersiz sakızlardaki ksilitol ani şeker düşüşü ve karaciğer yetmezliği; mayalı çiğ hamur ise mide dönmesi yapar." }
+    ];
+
+    // --- LOCAL STORAGE YÖNETİMİ ---
+    let patients = JSON.parse(localStorage.getItem('dorlion_patients')) || defaultPatients;
+    let chronicLogs = JSON.parse(localStorage.getItem('dorlion_chronic')) || defaultChronic;
+    let dietLogs = JSON.parse(localStorage.getItem('dorlion_diets')) || defaultDiets;
+
+    function saveData() {
+      localStorage.setItem('dorlion_patients', JSON.stringify(patients));
+      localStorage.setItem('dorlion_chronic', JSON.stringify(chronicLogs));
+      localStorage.setItem('dorlion_diets', JSON.stringify(dietLogs));
+    }
+
+    // --- PROFİLLERİ VE PARAZİT HATIRLATICILARI ÇİZ ---
+    function renderPatients() {
+      const container = document.getElementById('petProfilesList');
+      const parasiteContainer = document.getElementById('parasiteList');
+      document.getElementById('petCount').innerText = patients.length;
+
+      container.innerHTML = '';
+      parasiteContainer.innerHTML = '';
+
+      patients.forEach(p => {
+        const icon = p.species === 'Kedi' ? '🐱' : (p.species === 'Köpek' ? '🐶' : '🦜');
+        
+        // Profil Kartı
+        container.innerHTML += `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl bg-dorlion-goldLight w-12 h-12 rounded-xl flex items-center justify-center">${icon}</span>
+                  <div>
+                    <h4 class="font-bold text-dorlion-burgundy text-base">${p.name}</h4>
+                    <p class="text-xs text-stone-500">${p.breedAge || p.species} • ${p.weight ? p.weight + ' kg' : ''}</p>
+                  </div>
+                </div>
+                <button onclick="deletePatient(${p.id})" class="text-xs text-stone-400 hover:text-red-600" title="Kaydı Sil">✕</button>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-bold bg-dorlion-goldLight text-dorlion-burgundy px-2.5 py-0.5 rounded-md">${p.temperament}</span>
+                <span class="text-[11px] font-semibold bg-stone-100 text-stone-700 px-2.5 py-0.5 rounded-md">Sahip: ${p.owner}</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-3 bg-white/80 p-2.5 rounded-xl border border-stone-200/70">
+                📝 ${p.notes || 'Özel not eklenmemiş.'}
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-stone-200/60 flex justify-between items-center text-[11px] text-stone-500">
+              <span>Son Parazit: <strong>${p.lastParasite}</strong></span>
+              <span class="text-dorlion-forest font-bold">Dijital Karne Aktif</span>
+            </div>
+          </div>
+        `;
+
+        // Parazit Hesaplama (60 gün)
+        const lastDate = new Date(p.lastParasite);
+        const nextDate = new Date(lastDate.getTime() + 60 * 86400000);
+        const diffDays = Math.ceil((nextDate - new Date()) / 86400000);
+        const nextDateStr = nextDate.toISOString().split('T')[0];
+
+        let statusBadge = '';
+        if (diffDays < 0) {
+          statusBadge = `<span class="bg-red-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${Math.abs(diffDays)} Gün Gecikti!</span>`;
+        } else if (diffDays <= 7) {
+          statusBadge = `<span class="bg-amber-400 text-dorlion-charcoal text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${diffDays} Gün Kaldı</span>`;
+        } else {
+          statusBadge = `<span class="bg-emerald-500/30 text-emerald-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${diffDays} Gün Var</span>`;
+        }
+
+        const waText = encodeURIComponent(`Merhaba ${p.owner}, Dorlion Veteriner Kliniği'nden yazıyoruz 🐾 Dostumuz ${p.name}'in iç-dış parazit koruma tarihi (${nextDateStr}) yaklaşmıştır. Uygun olduğunuz gün için randevu oluşturalım mı?`);
+
+        parasiteContainer.innerHTML += `
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <strong class="text-base">${icon} ${p.name}</strong>
+                ${statusBadge}
+              </div>
+              <p class="text-xs text-emerald-100/80">Sahip: ${p.owner}</p>
+              <p class="text-xs text-emerald-100/80 mt-0.5">Hedef Tarih: <strong>${nextDateStr}</strong></p>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <a href="https://wa.me/${p.phone.replace(/\D/g,'')}?text=${waText}" target="_blank" class="flex-1 bg-dorlion-gold hover:bg-amber-400 text-dorlion-charcoal text-xs font-extrabold py-2 rounded-xl text-center transition">
+                💬 Hatırlatma Gönder
+              </a>
+              <button onclick="renewParasite(${p.id})" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl" title="Bugün yapıldı olarak güncelle">
+                ✓ Yenile
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById('patientForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newPet = {
+        id: Date.now(),
+        name: document.getElementById('petName').value,
+        species: document.getElementById('petSpecies').value,
+        breedAge: document.getElementById('petBreedAge').value,
+        weight: document.getElementById('petWeight').value,
+        owner: document.getElementById('ownerName').value,
+        phone: document.getElementById('ownerPhone').value,
+        temperament: document.getElementById('petTemperament').value,
+        lastParasite: document.getElementById('lastParasiteDate').value,
+        notes: document.getElementById('petNotes').value
+      };
+      patients.unshift(newPet);
+      saveData();
+      renderPatients();
+      this.reset();
+    });
+
+    function deletePatient(id) {
+      patients = patients.filter(p => p.id !== id);
+      saveData();
+      renderPatients();
+    }
+
+    function renewParasite(id) {
+      const today = new Date().toISOString().split('T')[0];
+      patients = patients.map(p => p.id === id ? { ...p, lastParasite: today } : p);
+      saveData();
+      renderPatients();
+    }
+
+    // --- KRONİK & DİYET GÜNLÜKLERİ ---
+    function renderChronicAndDiet() {
+      const cBox = document.getElementById('chronicLogs');
+      cBox.innerHTML = chronicLogs.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white border border-stone-200 text-xs">
+          <div class="flex justify-between font-bold text-dorlion-burgundy mb-1">
+            <span>${item.pet}</span>
+            <span class="text-stone-400 font-normal">${item.date}</span>
+          </div>
+          <p class="text-stone-700"><strong>Durum:</strong> ${item.appetite} • <strong>İlaç:</strong> ${item.med || '-'}</p>
+          <p class="text-stone-500 mt-1">Not: ${item.note || '-'}</p>
+        </div>
+      `).join('');
+
+      const dBox = document.getElementById('dietLogs');
+      dBox.innerHTML = dietLogs.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white border border-stone-200 text-xs">
+          <div class="flex justify-between font-bold text-dorlion-forest mb-1">
+            <span>${item.pet}</span>
+            <span class="bg-dorlion-forestLight px-2 py-0.5 rounded text-[11px]">${item.weights}</span>
+          </div>
+          <p class="text-stone-700"><strong>Mama:</strong> ${item.food}</p>
+          <p class="text-stone-500 mt-1"><strong>Plan:</strong> ${item.gram}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('chronicForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      chronicLogs.unshift({
+        pet: document.getElementById('chronicPet').value,
+        appetite: document.getElementById('chronicAppetite').value,
+        med: document.getElementById('chronicMed').value,
+        note: document.getElementById('chronicNote').value,
+        date: 'Az önce'
+      });
+      saveData();
+      renderChronicAndDiet();
+      this.reset();
+    });
+
+    document.getElementById('dietForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      dietLogs.unshift({
+        pet: document.getElementById('dietPet').value,
+        food: document.getElementById('dietFood').value,
+        weights: document.getElementById('dietWeights').value,
+        gram: document.getElementById('dietGram').value
+      });
+      saveData();
+      renderChronicAndDiet();
+      this.reset();
+    });
+
+    // --- DİKKAT BİLGİ KARTLARI ---
+    function renderDangerCards(list) {
+      const grid = document.getElementById('dangerCardsGrid');
+      grid.innerHTML = list.map(item => `
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-red-700 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-extrabold bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full">${item.level}</span>
+              <span class="text-[11px] font-bold text-stone-500">${item.tag}</span>
+            </div>
+            <h4 class="font-bold text-base text-dorlion-charcoal mb-1.5">${item.title}</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-stone-200/70 flex justify-between items-center text-[11px]">
+            <span class="text-red-700 font-bold">⚠️ Kusturmaya çalışmayın!</span>
+            <a href="tel:+905000000000" class="font-bold text-dorlion-burgundy hover:underline">Hekime Danış →</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterDangerCards() {
+      const q = document.getElementById('dangerSearch').value.toLowerCase();
+      const filtered = dangerItems.filter(i => 
+        i.title.toLowerCase().includes(q) || 
+        i.desc.toLowerCase().includes(q) || 
+        i.tag.toLowerCase().includes(q)
+      );
+      renderDangerCards(filtered);
+    }
+
+    // --- SÜRPRİZ KUTU & DUYURU & CESUR PATİ ETKİLEŞİMLERİ ---
+    function selectBoxPlan(planName) {
+      document.getElementById('selectedPlanName').innerText = planName;
+      document.getElementById('boxOrderArea').classList.remove('hidden');
+      document.getElementById('boxSubscriberInfo').focus();
+    }
+
+    function submitBoxSubscription() {
+      const info = document.getElementById('boxSubscriberInfo').value.trim();
+      if (!info) return alert("Lütfen dostunuzun adını ve telefon numaranızı girin.");
+      alert(`Harika! "${document.getElementById('selectedPlanName').innerText}" için talebiniz alındı (${info}). Hekimimiz içeriği onaylayıp size WhatsApp'tan dönüş yapacak 🐾`);
+      document.getElementById('boxSubscriberInfo').value = '';
+      document.getElementById('boxOrderArea').classList.add('hidden');
+    }
+
+    function openAnnouncementModal() {
+      const current = document.getElementById('topAnnouncementText').innerText;
+      const updated = prompt("Yeni klinik duyurusunu yazın:", current);
+      if (updated && updated.trim() !== "") {
+        document.getElementById('topAnnouncementText').innerText = updated;
+      }
+    }
+
+    function editBravePet() {
+      const name = prompt("Ayın En Cesur Patisi (Ad & Yaş):", document.getElementById('braveName').innerText);
+      if (!name) return;
+      const badge = prompt("Cesaret Rozeti / Başarısı:", document.getElementById('braveBadge').innerText);
+      const story = prompt("Kısa Hikayesi:", document.getElementById('braveStory').innerText);
+      document.getElementById('braveName').innerText = name;
+      if (badge) document.getElementById('braveBadge').innerText = badge;
+      if (story) document.getElementById('braveStory').innerText = story;
+    }
+
+    // Başlangıç Yüklemeleri
+    renderPatients();
+    renderChronicAndDiet();
+    renderDangerCards(dangerItems);
+  </script>
+</body>
+</html>
